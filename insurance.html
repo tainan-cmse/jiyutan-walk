@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>投保資料回填｜古鯽魚潭走讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --lake:#12384a;
+  --paper:light-dark(#ffffff,#0d1c24);
+  --ink:light-dark(#14222a,#e8eef1);
+  --mute:light-dark(#5a6a72,#9fb1ba);
+  --line:light-dark(#dde5e8,#22363f);
+  --card:light-dark(#f3f7f8,#132830);
+  --sand:#c9a96b;
+  --amber:#b8661c;
+  --amber-soft:light-dark(#fbefe3,#2e2217);
+  --err:light-dark(#a3301c,#ffb4a2);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+.wrap{max-width:640px;margin:0 auto}
+.hero{background:var(--lake);color:#eef5f7;padding:28px 18px 24px}
+.kicker{font-size:14px;color:#a9c7d3;margin:0 0 6px}
+.hero h1{font-size:clamp(30px,7.5vw,44px);font-weight:900}
+.hero p{margin:12px 0 0;color:#cfe0e6}
+main{padding:22px 18px 8px}
+.note{background:var(--amber-soft);border-radius:14px;padding:14px 16px;margin:0 0 22px;font-size:15px}
+.note b{color:var(--amber)}
+form{display:grid;gap:18px}
+fieldset{border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin:0;display:grid;gap:14px}
+legend{font:900 20px/1.2 "Noto Serif TC",serif;padding:0 8px}
+label{display:block;font-weight:700}
+label span{display:block;margin-bottom:6px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=tel],input[type=date]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--err)}
+.err{display:block;min-height:0;font-weight:400;font-size:14px;color:var(--err);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--sand)}
+.btn{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--sand);color:#1b1608;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+#msg{min-height:1.6em;margin:0;font-weight:700}
+#msg.bad{color:var(--err)}
+#done{display:none;background:var(--card);border-radius:18px;padding:24px 20px;text-align:center}
+#done h2{font-size:26px;margin-bottom:10px}
+footer{padding:20px 18px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px}
+footer .credit{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.06em;opacity:.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">森之生活誌・古鯽魚潭走讀</p>
+    <h1>投保資料回填</h1>
+    <p>12/20（日）14:00–15:30「潭水退去之後──鯽魚潭西界的庄頭走學」。我們會替每位參加者投保活動保險，請在活動前填寫下面的資料。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="note"><b>資料用途：</b>以下個人資料只用於本次活動投保，由主辦單位交給保險公司，活動結束後刪除。買「兩人同行散步」票的朋友，請連同行者的資料一起填。</p>
+
+  <p class="note" id="closed" hidden><b>表單尚未開放。</b>我們正在準備中，請晚一點再回來填寫。</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>報名資料</legend>
+      <label><span>訂購人姓名 <small>購票時填的名字，用來對照訂單</small></span>
+        <input type="text" name="buyer" autocomplete="off" required maxlength="40"></label>
+      <label class="check"><input type="checkbox" id="two"> 我買的是「兩人同行散步」票，要一起填同行者的資料</label>
+    </fieldset>
+
+    <fieldset data-p="p1">
+      <legend>參加者</legend>
+      <label><span>姓名 <small>請填身分證上的本名</small></span>
+        <input type="text" name="p1_name" autocomplete="name" required maxlength="40"></label>
+      <label><span>身分證字號 <small>外籍人士請填護照號碼</small></span>
+        <input type="text" name="p1_id" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="20">
+        <span class="err" role="alert"></span></label>
+      <label><span>出生年月日</span>
+        <input type="date" name="p1_birth" autocomplete="bday" required min="1900-01-01"></label>
+      <label><span>地址</span>
+        <input type="text" name="p1_addr" autocomplete="street-address" required maxlength="120"></label>
+      <label><span>電話</span>
+        <input type="tel" name="p1_tel" autocomplete="tel" inputmode="tel" required maxlength="20">
+        <span class="err" role="alert"></span></label>
+    </fieldset>
+
+    <fieldset data-p="p2" id="p2" hidden>
+      <legend>同行者</legend>
+      <label><span>姓名 <small>請填身分證上的本名</small></span>
+        <input type="text" name="p2_name" autocomplete="off" maxlength="40"></label>
+      <label><span>身分證字號 <small>外籍人士請填護照號碼</small></span>
+        <input type="text" name="p2_id" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+        <span class="err" role="alert"></span></label>
+      <label><span>出生年月日</span>
+        <input type="date" name="p2_birth" autocomplete="off" min="1900-01-01"></label>
+      <label><span>地址</span>
+        <input type="text" name="p2_addr" autocomplete="off" maxlength="120"></label>
+      <label><span>電話</span>
+        <input type="tel" name="p2_tel" autocomplete="off" inputmode="tel" maxlength="20">
+        <span class="err" role="alert"></span></label>
+    </fieldset>
+
+    <label class="check"><input type="checkbox" id="agree" required> 我同意主辦單位蒐集並使用以上資料辦理本次活動保險；同行者的資料也已經過本人同意。</label>
+
+    <button class="btn" id="go">送出投保資料</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <div id="done" tabindex="-1">
+    <h2>已收到，謝謝你！</h2>
+    <p>投保資料已經送出。如果之後發現填錯，重新填一次就可以，我們會以最後一次送出的為準。12/20 見！</p>
+  </div>
+</main>
+
+<footer><div class="wrap">森之生活誌 OneForest Lifestyle｜古鯽魚潭走讀。有任何問題，請洽森之生活誌展場或課程工作人員。<div class="credit">form by cmse.tainan</div></div></footer>
+
+<script>
+{
+/* 收件用的 Google Apps Script 網址；留空時表單不開放送出 */
+const ENDPOINT = "";
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
+const two = document.getElementById("two"), p2 = document.getElementById("p2");
+const open = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
+if(!open){ document.getElementById("closed").hidden = false; go.disabled = true; }
+
+two.addEventListener("change", () => {
+  p2.hidden = !two.checked;
+  p2.querySelectorAll("input").forEach(i => { i.required = two.checked; });
+});
+
+/* 中華民國身分證字號檢查碼；格式不像身分證（例如護照號碼）就不檢查 */
+function twIdBad(v){
+  if(!/^[A-Z][12]\d{8}$/.test(v)) return false;
+  const L = "ABCDEFGHJKLMNPQRSTUVXYWZIO".indexOf(v[0]) + 10;
+  let sum = Math.floor(L / 10) + (L % 10) * 9;
+  for(let i = 1; i < 9; i++) sum += +v[i] * (9 - i);
+  return (sum + +v[9]) % 10 !== 0;
+}
+function setErr(input, text){
+  input.setAttribute("aria-invalid", text ? "true" : "false");
+  const e = input.parentElement.querySelector(".err"); if(e) e.textContent = text || "";
+}
+function check(){
+  let first = null;
+  const groups = two.checked ? ["p1","p2"] : ["p1"];
+  const need = [f.elements.buyer];
+  for(const g of groups) for(const k of ["name","id","birth","addr","tel"]) need.push(f.elements[g + "_" + k]);
+  for(const i of need){
+    i.value = i.value.trim();
+    let bad = "";
+    if(!i.value) bad = "這一欄還沒填";
+    else if(/_id$/.test(i.name)){
+      i.value = i.value.toUpperCase().replace(/\s/g, "");
+      if(i.value.length < 6) bad = "號碼太短，請再確認";
+      else if(twIdBad(i.value)) bad = "身分證字號好像打錯了，請再確認一次";
+    }
+    else if(/_tel$/.test(i.name) && i.value.replace(/\D/g, "").length < 8) bad = "電話號碼太短，請再確認";
+    else if(/_birth$/.test(i.name) && (i.value > new Date().toISOString().slice(0,10) || i.value < "1900-01-01")) bad = "請確認出生年月日";
+    setErr(i, bad);
+    if(bad && !first) first = i;
+  }
+  const agree = document.getElementById("agree");
+  if(!first && !agree.checked){ msg.textContent = "請先勾選同意，才能送出。"; msg.className = "bad"; agree.focus(); return false; }
+  if(first){ msg.textContent = "有欄位需要再確認，已經標出來了。"; msg.className = "bad"; first.focus(); return false; }
+  return true;
+}
+function person(g){
+  const v = k => f.elements[g + "_" + k].value;
+  return [v("name"), v("id"), v("birth"), v("addr"), v("tel")];
+}
+async function post(body){
+  try{
+    const r = await fetch(ENDPOINT, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body});
+    const j = await r.json();
+    return j && j.ok === true;
+  }catch(e){
+    /* 讀不到回應時改用不讀回應的方式再送一次 */
+    try{ await fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body}); return true; }
+    catch(e2){ return false; }
+  }
+}
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if(!open || !check()) return;
+  go.disabled = true; msg.className = ""; msg.textContent = "送出中⋯";
+  const rows = [person("p1")]; if(two.checked) rows.push(person("p2"));
+  const ok = await post(JSON.stringify({type:"insurance", buyer:f.elements.buyer.value, people:rows}));
+  if(ok){
+    f.reset(); f.hidden = true;
+    const d = document.getElementById("done"); d.style.display = "block"; d.focus();
+  }else{
+    go.disabled = false; msg.className = "bad";
+    msg.textContent = "沒有送出成功，可能是網路不穩。請再按一次；還是不行的話，請直接回覆通知信告訴我們。";
+  }
+});
+}
+</script>
+</body>
+</html>
